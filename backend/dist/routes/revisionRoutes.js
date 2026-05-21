@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const revisionController_1 = require("../controllers/revisionController");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.use(auth_1.protect);
+router.get('/', revisionController_1.getRevisions);
+router.post('/:id/complete', revisionController_1.completeRevision);
+router.post('/:id/reschedule', revisionController_1.rescheduleRevision);
+exports.default = router;
